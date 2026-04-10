@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRUD — Registros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>// registros</h1>
+  <span>CRUD &nbsp;·&nbsp; REST API</span>
+</header>
+
+<div class="layout">
+
+  <!-- FORMULÁRIO -->
+  <div class="card">
+    <p class="card-title" id="form-title">Novo registro</p>
+    <input type="hidden" id="edit-id" />
+
+    <div class="field" id="f-nome">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" placeholder="Ex.: Projeto Alpha" />
+      <span class="field-error" id="e-nome"></span>
+    </div>
+
+    <div class="field" id="f-descricao">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" placeholder="Descreva o registro…"></textarea>
+      <span class="field-error" id="e-descricao"></span>
+    </div>
+
+    <div class="field" id="f-categoria">
+      <label for="categoria">Categoria</label>
+      <select id="categoria">
+        <option value="">Selecione</option>
+        <option value="tecnologia">Tecnologia</option>
+        <option value="saude">Saúde</option>
+        <option value="educacao">Educação</option>
+        <option value="financas">Finanças</option>
+        <option value="outros">Outros</option>
+      </select>
+      <span class="field-error" id="e-categoria"></span>
+    </div>
+
+    <div class="field" id="f-status">
+      <label>Status</label>
+      <div class="radio-group">
+        <label><input type="radio" name="status" value="ativo" /> Ativo</label>
+        <label><input type="radio" name="status" value="inativo" /> Inativo</label>
+      </div>
+      <span class="field-error" id="e-status"></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="submitForm()">Salvar</button>
+      <button class="btn-cancel"  onclick="resetForm()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- TABELA -->
+  <div>
+    <div class="table-header">
+      <h2>Registros cadastrados</h2>
+      <span class="badge-count" id="count">0</span>
+    </div>
+    <div class="table-wrap card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty-state" id="empty">Nenhum registro ainda.</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
